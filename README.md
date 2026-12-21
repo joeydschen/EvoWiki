@@ -228,4 +228,13 @@ python run/aggregate_results.py
 
 ## License
 
-Licensing terms for the source code and CrossMeet data are pending confirmation by the rights holders.
+- **Code.** The EvoWiki source code, including the data preparation scripts and tests, is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+- **Datasets.** [CrossMeet-EN.json](CrossMeet-EN.json) and [CrossMeet-ZH.json](CrossMeet-ZH.json) are licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](LICENSE-DATA).
+
+**Suggested dataset credit**
+
+[CrossMeet](https://github.com/joeydschen/EvoWiki) by Dongsheng Chen, Tianyu Wang and Wenhui Que, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+When sharing the data, indicate whether you made changes and retain any previous modification notices.
+
+For commercial use outside the permissions granted by these licenses, please contact the authors to request separate permission.
