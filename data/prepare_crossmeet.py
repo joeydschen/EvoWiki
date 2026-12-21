@@ -2,7 +2,7 @@
 """Convert a CrossMeet release file into the unified record format EvoWiki reads.
 
 Input (the release file, one per language):
-    CrossMeet-EN.json or CrossMeet-ZH.json at the repository root
+    data/CrossMeet-EN.json or data/CrossMeet-ZH.json
         {"meta": {...},
          "projects": [{"project_id": ...,
                        "blueprint": {"meetings": [{"idx": ..., "date": "YYYY-MM-DD"}, ...]},
@@ -114,7 +114,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--lang", default="ZH,EN", help="EN, ZH or EN,ZH (default; case-insensitive)")
     ap.add_argument("--src", default=None,
-                    help="override the input full.json (single --lang only)")
+                    help="override the input CrossMeet JSON file (single --lang only)")
     ap.add_argument("--out", default=None,
                     help="override the output directory (single --lang only)")
     args = ap.parse_args()
@@ -128,13 +128,17 @@ def main():
 
     for lang in langs:
         dirname = f"CrossMeet-{lang.upper()}"
-        src = args.src or os.path.join(os.path.dirname(_THIS), dirname + ".json")
-        legacy = os.path.join(_THIS, dirname, "crossmeet_full.json")
-        if not args.src and not os.path.isfile(src) and os.path.isfile(legacy):
-            src = legacy
+        src = args.src or os.path.join(_THIS, dirname + ".json")
+        if not args.src and not os.path.isfile(src):
+            # Support both earlier layouts when the default file is absent.
+            for legacy in (os.path.join(os.path.dirname(_THIS), dirname + ".json"),
+                           os.path.join(_THIS, dirname, "crossmeet_full.json")):
+                if os.path.isfile(legacy):
+                    src = legacy
+                    break
         out_dir = args.out or os.path.join(_THIS, dirname)
         if not os.path.isfile(src):
-            ap.error(f"Missing {src}. Put {dirname}.json in the repository root or specify --src.")
+            ap.error(f"Missing {src}. Put {dirname}.json in data/ or specify --src.")
         with open(src, encoding="utf-8") as f:
             full = json.load(f)
         recs = build_records(full, lang)

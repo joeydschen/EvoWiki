@@ -28,17 +28,25 @@ access or benchmark downloads once the dependency is installed.
 
 ### Prepare CrossMeet
 
-Place the two published files at the repository root, alongside this README.
-The [EvoWiki repository](https://github.com/joeydschen/EvoWiki) uses these names.
+Both datasets are included in [`data/`](data/), alongside the preparation script.
 
 ~~~text
-CrossMeet-EN.json
-CrossMeet-ZH.json
-data/prepare_crossmeet.py
-method/
-run/
-tests/
+EvoWiki/
+├── data/
+│   ├── CrossMeet-EN.json
+│   ├── CrossMeet-ZH.json
+│   └── prepare_crossmeet.py
+├── method/
+├── run/
+├── tests/
+├── .gitignore
+├── LICENSE
+├── LICENSE-DATA
+├── README.md
+└── requirements.txt
 ~~~
+
+From the repository root, run
 
 ~~~bash
 python data/prepare_crossmeet.py
@@ -58,8 +66,9 @@ To use a single file elsewhere, run
 python data/prepare_crossmeet.py --lang EN --src /path/to/CrossMeet-EN.json
 ~~~
 
-The earlier layout `data/CrossMeet-EN/crossmeet_full.json` also
-works if the root file is absent. The same rule applies to Chinese.
+An explicit `--src` takes priority. If `data/CrossMeet-EN.json` is missing,
+the script checks `CrossMeet-EN.json` in the repository root, then
+`data/CrossMeet-EN/crossmeet_full.json`. The same rule applies to Chinese.
 
 ## Model configuration
 
@@ -229,7 +238,7 @@ python run/aggregate_results.py
 ## License
 
 - **Code.** The EvoWiki source code, including the data preparation scripts and tests, is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
-- **Datasets.** [CrossMeet-EN.json](CrossMeet-EN.json) and [CrossMeet-ZH.json](CrossMeet-ZH.json) are licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](LICENSE-DATA).
+- **Datasets.** [CrossMeet-EN.json](data/CrossMeet-EN.json) and [CrossMeet-ZH.json](data/CrossMeet-ZH.json) are licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](LICENSE-DATA).
 
 **Suggested dataset credit**
 
