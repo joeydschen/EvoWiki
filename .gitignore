@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+.DS_Store
+wiki_store/
+result/
+data/*/unified/
+.pytest_cache/

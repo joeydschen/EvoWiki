@@ -1,0 +1,2 @@
+# Python 3.8+. The models run behind an OpenAI-compatible HTTP endpoint.
+requests>=2.31.0
